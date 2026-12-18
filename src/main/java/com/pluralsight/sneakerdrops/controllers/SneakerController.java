@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 // Receives every request that starts with /sneakers and decides the answer.
@@ -25,8 +26,10 @@ public class SneakerController {
 
     // GET /sneakers: every sneaker, read from MySQL.
     @GetMapping
-    public List<Sneaker> getAll( @RequestParam(required = false) String brand) {
-        return sneakerService.getAll();
+    public List<Sneaker> getAll( @RequestParam(required = false) String brand,@RequestParam(required = false) BigDecimal minPrice,
+                                 @RequestParam(required = false) BigDecimal maxPrice,
+                                 @RequestParam(required = false) Boolean limited) {
+        return sneakerService.search(brand, minPrice, maxPrice, limited);
     }
 
     // GET /sneakers/{id}: one sneaker.
